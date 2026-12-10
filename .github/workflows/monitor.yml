@@ -1,0 +1,32 @@
+name: korzh-tickets
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: subs
+          key: subs-${{ github.run_id }}
+          restore-keys: subs-
+      - run: python3 monitor.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_EXTRA_CHATS: ${{ secrets.TG_EXTRA_CHATS }}
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 fanaticka.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_EXTRA_CHATS: ${{ secrets.TG_EXTRA_CHATS }}
+      - run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add state.json fan_state.json
+          git diff --cached --quiet || (git commit -m "state" && git push)

@@ -1,0 +1,10 @@
+{
+ "entradas.com": {
+  "status": "error:TimeoutError",
+  "hash": ""
+ },
+ "La Ganzúa": {
+  "status": "NOT_YET",
+  "hash": "cd26924aba2a5ff42b311d39b3f8a67e"
+ }
+}
