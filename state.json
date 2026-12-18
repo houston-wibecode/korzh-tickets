@@ -4,7 +4,7 @@
   "hash": ""
  },
  "La Ganzúa": {
-  "status": "NOT_YET",
-  "hash": "fba4197c7777c2e10ce2d11934d75db6"
+  "status": "error:URLError",
+  "hash": ""
  }
 }
